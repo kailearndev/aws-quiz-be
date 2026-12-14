@@ -1,0 +1,16 @@
+# Postgres local, tự import db/aws_saa_c03.sql ở lần chạy đầu tiên.
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: aws_saa
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./db/aws_saa_c03.sql:/docker-entrypoint-initdb.d/01_init.sql:ro
+      - ./db/002_users.sql:/docker-entrypoint-initdb.d/02_users.sql:ro
+      - pgdata:/var/lib/postgresql/data
+volumes:
+  pgdata:
