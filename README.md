@@ -77,6 +77,6 @@ Chưa cài `psql` thì chạy qua Docker: `docker run --rm -i postgres:16-alpine
 
 ## Deploy Vercel
 
-1. Import repo này vào Vercel (Framework: **Other**).
+1. Import repo này vào Vercel (Framework: **Other**, không cần `vercel.json`: Vercel tự nhận các file `.go` trong `api/`).
 2. Thêm các biến môi trường ở bảng trên.
 3. Deploy. Domain dạng `https://aws-quiz-be.vercel.app` → điền domain này vào `vercel.json` của repo web.
